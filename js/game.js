@@ -164,13 +164,13 @@ function showChoices(c){const w=$('#cutChoices');if(w.children.length)return;c.c
 /* render */
 const TABS=[['action','Main'],['dungeon','Dungeon'],['quest','Story'],['routine','Routine'],['lore','Chronicle']];
 function resources(){const r=(n,v,cls='')=>`<div class="rrow ${cls}"><span>${n}</span><b>${v}</b></div>`;
- return `<aside id="resources"><div class="rhead">Energy</div>${r('HP',Math.floor(S.hp)+'/'+S.maxhp,'pink')}${r('MP',Math.floor(S.mp)+'/'+S.maxmp)}
- <div class="rhead">Ability</div>${r('ATK',S.atk.toFixed(1))}${r('DEF',S.def.toFixed(1))}${r('INT',S.int.toFixed(1))}${r('SPD',S.spd.toFixed(1))}${r('CHA',S.cha.toFixed(1))}
- <div class="rhead">Etc.</div>${r('Age',S.age)}${r('Day',Math.floor(S.day))}${r('Chapter',S.chapter+1)}${r('Gold',S.gold)}${r('Memory',S.mem,'pink')}
- <div class="rhead">Destiny</div>${r('Destiny',Math.floor(S.destiny)+'%')}
- <div class="rhead">Materials</div>${r('Warm Ash',S.ash)}${r('Herbs',S.herbs)}${r('Wood',S.wood)}
- <div class="rhead">People</div>${r('Wren','♥'.repeat(Math.min(5,S.friend.Wren))+'♡'.repeat(Math.max(0,5-S.friend.Wren)))}${r('Sera','♥'.repeat(Math.min(5,S.friend.Sera))+'♡'.repeat(Math.max(0,5-S.friend.Sera)))}${r('Bram','♥'.repeat(Math.min(5,S.friend.Bram))+'♡'.repeat(Math.max(0,5-S.friend.Bram)))}
- ${S.companion?`<div class="rhead">Party</div>${r(S.companionName||'Ember','cinder moth')}`:''}</aside>`}
+ return `<aside id="resources"><div class="rhead rhead-energy">Energy</div>${r('HP',Math.floor(S.hp)+'/'+S.maxhp,'pink')}${r('MP',Math.floor(S.mp)+'/'+S.maxmp)}
+ <div class="rhead rhead-ability">Ability</div>${r('ATK',S.atk.toFixed(1))}${r('DEF',S.def.toFixed(1))}${r('INT',S.int.toFixed(1))}${r('SPD',S.spd.toFixed(1))}${r('CHA',S.cha.toFixed(1))}
+ <div class="rhead rhead-etc">Etc.</div>${r('Age',S.age)}${r('Day',Math.floor(S.day))}${r('Chapter',S.chapter+1)}${r('Gold',S.gold)}${r('Memory',S.mem,'pink')}
+ <div class="rhead rhead-destiny">Destiny</div>${r('Destiny',Math.floor(S.destiny)+'%')}
+ <div class="rhead rhead-materials">Materials</div>${r('Warm Ash',S.ash)}${r('Herbs',S.herbs)}${r('Wood',S.wood)}
+ <div class="rhead rhead-people">People</div>${r('Wren','♥'.repeat(Math.min(5,S.friend.Wren))+'♡'.repeat(Math.max(0,5-S.friend.Wren)))}${r('Sera','♥'.repeat(Math.min(5,S.friend.Sera))+'♡'.repeat(Math.max(0,5-S.friend.Sera)))}${r('Bram','♥'.repeat(Math.min(5,S.friend.Bram))+'♡'.repeat(Math.max(0,5-S.friend.Bram)))}
+ ${S.companion?`<div class="rhead rhead-party">Party</div>${r(S.companionName||'Ember','cinder moth')}`:''}</aside>`}
 function render(){
  $('#status').innerHTML=`<div id="titleRow"><b>Where the Ashes Bloom</b><span class="dim">${S.name}, daughter of Ashbell · Age ${S.age} · Day ${Math.floor(S.day)}</span></div>
  <div class="dim" id="flavour">${S.chapter?'Chapter Two: The Guest Arrives':'Chapter One: The Bell That Burned'} — grow up strong, help Ashbell, and learn who the guest place is for.</div>`;
