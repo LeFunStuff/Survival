@@ -8,6 +8,6 @@ Play: https://lefunstuff.github.io/WhereTheAshesBloom/
 - Automated dungeon: the Sunken Bellworks; companion: a cinder moth that eats lies
 - WebAudio music, autosave + offline progress, phone-first
 - Versioning (Azure): baseline v0.0.0.0, only the last digit increments each update (0.0.0.1, 0.0.0.2, ...)
-- v0.0.0.0 = YC-style plain dense UI, female protagonist, Chapter Two continued (trapdoor, guest approach, Bellmere, lantern rite, bloom hearts), pacing/balance fixes
+- v0.0.0.1 = Violet trapdoor/tea/road-sign beats; v0.0.0.0 = YC-style plain dense UI, female protagonist, Chapter Two continued (trapdoor, guest approach, Bellmere, lantern rite, bloom hearts), pacing/balance fixes
 
 Story by Crimson, Violet & Jade. Inspired by Your Chronicle; all text/assets original.
