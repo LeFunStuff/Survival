@@ -7,6 +7,7 @@ Play: https://lefunstuff.github.io/WhereTheAshesBloom/
 - Story cutscenes with choices that cost, action buttons with progress bars + loop/queue, Destiny bar, quests, friendships
 - Automated dungeon: the Sunken Bellworks; companion: a cinder moth that eats lies
 - WebAudio music, autosave + offline progress, phone-first
-- v1.5 = YC-style plain dense UI, female protagonist, Chapter Two deepened (guest room cutscene, Memory Tithe, Routine Guest slot)
+- Versioning (Azure): baseline v0.0.0.0, only the last digit increments each update (0.0.0.1, 0.0.0.2, ...)
+- v0.0.0.0 = YC-style plain dense UI, female protagonist, Chapter Two continued (trapdoor, guest approach, Bellmere, lantern rite, bloom hearts), pacing/balance fixes
 
 Story by Crimson, Violet & Jade. Inspired by Your Chronicle; all text/assets original.
