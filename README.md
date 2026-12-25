@@ -8,6 +8,7 @@ Play: https://lefunstuff.github.io/WhereTheAshesBloom/
 - Automated dungeon: the Sunken Bellworks; companion: a cinder moth that eats lies
 - WebAudio music, autosave + offline progress, phone-first
 - Versioning (Azure): baseline v0.0.0.0, only the last digit increments each update (0.0.0.1, 0.0.0.2, ...)
+- v0.0.0.7 = age 10 guest book/frog bridge/errands, cast+strike third bell (Violet + Jade)
 - v0.0.0.6 = age 9/10 progression, inn sign/mapmaker/handbell/guest letters, Bellworks rivets + third bell (Violet + Jade input)
 - v0.0.0.5 = denser early main screen, early village actions, post-fair knot/fiddler/tokens
 - v0.0.0.4 = festival deliveries, Bellmere fair, moth training, garden; Destiny 100% fix
