@@ -52,3 +52,21 @@ footer{text-align:center;font-size:10.5px;color:#888;padding:4px}
 #toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(70px);background:#333;color:#fff;padding:7px 13px;border-radius:5px;font-size:12.5px;transition:transform .25s;z-index:60;max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%)}
 @media(min-width:700px){#cols{grid-template-columns:1fr 150px}#log{height:130px}body{font-size:14px}}
+
+#title{position:fixed;inset:0;background:#fff;z-index:80;display:flex;gap:10px;padding:14px;overflow-y:auto}
+#title.hidden{display:none}
+#updateLog{width:34%;max-width:300px;font-size:12px;line-height:1.5;color:#333}
+.ulogHead{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-size:20px;letter-spacing:1px;margin-bottom:6px}
+#titleMain{flex:1;text-align:center;padding-top:8vh;position:relative}
+#titleMain h1{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:500;font-size:44px;letter-spacing:3px;line-height:1.15;margin:0 0 34px;color:#222}
+#tapStart{font-family:Georgia,serif;font-variant:small-caps;font-size:19px;letter-spacing:2px;color:#555;margin-bottom:44px;cursor:pointer}
+#titleBtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#titleBtns button,#titleSide button{background:#d9d9d9;border:1px solid #bbb;color:#222;font-family:inherit;font-size:14px;padding:13px 18px;cursor:pointer;min-width:118px}
+#titleBtns button:hover,#titleSide button:hover{background:#c9c9c9}
+#titleBtns button:disabled{opacity:.45;cursor:default}
+#titleSide{position:absolute;right:0;top:34%;display:flex;flex-direction:column;gap:6px}
+#titleSide button{min-width:92px;padding:11px 8px}
+#nowLoading{font-family:Georgia,serif;font-variant:small-caps;font-size:16px;text-align:right;margin-top:56px}
+.loadBar{width:150px;height:9px;border:1px solid #888;margin-left:auto;background:#fff}
+.loadBar>div{height:100%;width:88%;background:#555}
+@media(max-width:560px){#title{flex-direction:column}#updateLog{width:100%;max-width:none;order:2}#titleMain{padding-top:4vh}#titleMain h1{font-size:34px}#titleSide{position:static;flex-direction:row;justify-content:center;margin-top:8px}#nowLoading{margin-top:26px}}
