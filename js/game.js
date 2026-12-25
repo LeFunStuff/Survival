@@ -14,8 +14,8 @@ function blip(k){if(!S.music||!AC)return;if(k==='up')[523,659,784].forEach((f,i)
 function startMusic(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();const scale=[220,261.6,293.7,329.6,392,440,523.3];let i=0;clearInterval(musicTimer);const step=()=>{if(!S.music)return;tone(scale[i%scale.length],1.6,'sine',.045);tone(scale[(i+2)%scale.length]/2,2.2,'triangle',.03);if(i%4===0)tone(110,3,'sine',.035);i+= [1,2,1,3][i%4]};step();musicTimer=setInterval(step,1400)}
 /* actions */
 const ACTIONS=[
-{id:'wake',name:'Wake — the bell is ringing backwards',desc:'It burned before you were born. It should not ring at all.',time:4.4,once:true,show:()=>!S.flags.woke,run:()=>{S.flags.woke=1;S.destiny+=8;log(' The bell tolls <b>backwards</b> — each note arriving before it is struck. Ash falls <b>upward</b> past your window.','story');beat('bell')}},
-{id:'look',name:'Look out the window',desc:'Only you seem to see the ash rising.',time:4.4,show:()=>S.flags.woke&&!S.flags.looked,run:()=>{S.flags.looked=1;S.int++;log('Ashbell below: cold forge breathing smoke, lanterns lighting themselves. Nobody looks up. <b>INT +1</b>','story');unlock('Gather Ash, talk to your family — something is wrong with today.')}},
+{id:'wake',name:'Wake up — breakfast is ready',desc:'A new day in Ashbell. Mother is calling you downstairs.',time:4.4,once:true,show:()=>!S.flags.woke,run:()=>{S.flags.woke=1;S.destiny+=8;log(' You wake to the smell of soup and fresh bread. Outside, ash from the old tower drifts <b>upward</b> in the morning light — pretty, and a little odd.','story');beat('bell')}},
+{id:'look',name:'Look out the window',desc:'See Ashbell waking up below.',time:4.4,show:()=>S.flags.woke&&!S.flags.looked,run:()=>{S.flags.looked=1;S.int++;log('Ashbell below: the forge is lit, Wren is already outside, and everyone is starting their day. <b>INT +1</b>','story');unlock('Help around the house, gather warm ash, and talk to Wren.')}},
 {id:'ash',name:'Gather ash — it is still warm',desc:'Warm ash from a fire that burned years ago.',time:5.5,show:()=>S.flags.looked,run:()=>{const n=1+Math.floor(Math.random()*2);S.ash+=n;log(`You gather <b>${n} warm ash</b>. It pulses, faintly, like a coal remembering.`);if(S.counts.ash===6)beat('ash3')}},
 {id:'kindling',name:'Gather kindling for Bram',desc:'Father counts the uncut trees. Every morning. Twice.',time:6.6,show:()=>S.flags.looked,run:()=>{S.wood+=2;S.atk+=.2;log('Bram nods at the woodpile. “That tree stays,” he says, of no tree in particular. <b>Wood +2</b>')}},
 {id:'soup',name:'Stir Sera’s soup',desc:'Mother mends things that are not broken. She hums, missing one note.',time:6.6,show:()=>S.flags.looked,run:()=>{S.hp=Math.min(S.maxhp,S.hp+3);S.friend.Sera++;log('Sera hums a tune with a hole in it. The soup tastes like a birthday you haven’t had. <b>HP +3</b>');if(S.counts.soup===4)beat('note')}},
@@ -46,10 +46,10 @@ const ACTIONS=[
 function unlock(t){toast(' '+t);log(' '+t,'sys');blip('up')}
 /* story beats */
 const BEATS={
-bell:()=>cutscene('',`Noon. The village bell rings.\n\nThe bell tower burned down <b>before you were born</b>.\n\nAsh falls upward past your window, and down in Ashbell, your parents are pretending — very carefully — not to notice.`,[
- {t:' Run downstairs and tell them',f:()=>{S.cha++;log('Sera’s smile doesn’t reach her eyes. “Bells ring, love.” Bram counts trees through the wall.','story')}},
- {t:' Pretend you heard nothing',f:()=>{S.int++;log('You pretend. So do they. The pretending fits together like a lock. <b>INT +1</b>','story')}},
- {t:' Watch where the ash goes',f:()=>{S.spd++;S.mem++;log('The ash rises toward where the tower was — and stops, outlining something invisible. <b>Memory +1</b>','story')}}]),
+bell:()=>cutscene('',`At noon, something unusual happens: a soft bell note rings over Ashbell.\n\nThere has been no bell since the old tower burned, long before you were born.\n\nDownstairs, Mother and Father exchange a look — surprised, but not frightened. Whatever this is, they have heard it before.`,[
+ {t:' Run downstairs and tell them',f:()=>{S.cha++;log('Sera hugs you. “We heard it too, love. It happens some years. Eat your breakfast, and we will talk tonight.”','story')}},
+ {t:' Ask what the bell means',f:()=>{S.int++;log('Bram says, “Old Ashbell had a bell that rang for guests. Maybe it still does.” <b>INT +1</b>','story')}},
+ {t:' Watch where the ash goes',f:()=>{S.spd++;S.mem++;log('The ash rises toward where the tower stood, then drifts away over the fields like snow. <b>Memory +1</b>','story')}}]),
 ash3:()=>cutscene('',`The warm ash in your hands arranges itself.\n\nFor one second it spells a word in a language you almost know — then collapses, embarrassed.\n\nSomewhere, a lantern lights itself.`,[{t:'Keep gathering',f:()=>{S.destiny+=6;unlock('Old Tam the ferryman will buy warm ash.')}}]),
 note:()=>{S.flags.note=1;cutscene('',`Sera hums while she mends your unbroken cloak.\n\nThe tune has a hole in it — one note, missing, where the melody steps over something.\n\n“Mother,” you say. “What’s that song?”\n\nHer needle stops. “<span class="who">Sera:</span> The one we sing so the village remembers to forget.”`,[
  {t:'“Forget what?”',f:()=>{S.mem++;log('“Exactly,” she says, relieved, and hums on. <b>Memory +1</b>','story')}},
@@ -117,7 +117,7 @@ function resources(){const r=(n,v,cls='')=>`<div class="rrow ${cls}"><span>${n}<
  ${S.companion?`<div class="rhead">Party</div>${r(S.companionName||'Ember','cinder moth')}`:''}</aside>`}
 function render(){
  $('#status').innerHTML=`<div id="titleRow"><b>Where the Ashes Bloom</b><span class="dim">${S.name}, daughter of Ashbell · Age ${S.age} · Day ${Math.floor(S.day)}</span></div>
- <div class="dim" id="flavour">${S.chapter?'Chapter Two: The Guest Arrives':'Chapter One: The Bell That Burned'} — a place is set for you, though you are already seated.</div>`;
+ <div class="dim" id="flavour">${S.chapter?'Chapter Two: The Guest Arrives':'Chapter One: The Bell That Burned'} — grow up strong, help Ashbell, and learn who the guest place is for.</div>`;
  $('#destinyLabel').textContent=`Destiny ${Math.floor(S.destiny)}%`;
  $('#destinyFill').style.width=Math.min(100,S.destiny)+'%';
  $('#tabs').innerHTML=TABS.map(([id,n])=>{const dis=id==='dungeon'&&!S.companion;return`<button data-tab="${id}" class="${tab===id?'on':''}" ${dis?'disabled':''}>${n}${dis?' (locked)':''}</button>`}).join('');
@@ -134,8 +134,8 @@ function render(){
  <div class="rrow pink"><span>Guest</span><b>unassignable</b></div>
  <p class="dim">The Guest slot cannot be assigned. Some mornings a chore is already done before you wake — badly, or lovingly. Nobody admits to it.</p></div>`;}
  else{body=`<div class="card"><h3>Chronicle of Ashbell</h3>
- <p><b>${S.name}</b> — a girl of seven, daughter of Sera and Bram. The guest the village prepares for is her, older, coming back.</p>
- <p><b>Ashbell</b> — a village that burned before she was born, and kept living anyway.</p>
+ <p><b>${S.name}</b> — a girl of seven, daughter of Sera and Bram. She is growing up in Ashbell, helping her family, and slowly learning the village's old customs.</p>
+ <p><b>Ashbell</b> — a warm little village that rebuilt after a fire long ago. Every table sets an extra place for a guest, just in case.</p>
  <p><b>Sera</b>, her mother, bell-keeper's daughter. Mends unbroken things. Hums a song with a missing note.</p>
  <p><b>Bram</b>, her father, woodcutter. Counts the uncut trees, every morning, twice.</p>
  <p><b>Wren</b>, her friend. Collects lost teeth. Dares first, thinks later.</p>
@@ -167,14 +167,24 @@ function dungeon(){if(running)return;running='dungeon';render();const tier=S.dun
    const ed=Math.max(0,eatk-Math.floor(S.def/2)+Math.floor(Math.random()*2));S.hp-=ed;log(`${name} hits you for <b>${ed}</b>. Your HP ${Math.max(0,Math.floor(S.hp))}`,'bad');render();
    if(S.hp<=0){S.hp=1;running=null;log(' You wake at home. Sera is mending your cloak. It was never torn. <b>Train more, then return.</b>','bad');blip('bad');save();render();return}
    setTimeout(round,650)};setTimeout(round,650)};setTimeout(fight,600)}
-/* boot */
-const had=load();render();
-if(had&&S.started){const mins=(Date.now()-S.lastSeen)/60000;if(mins>2){const g=Math.floor(Math.min(mins,480)/2);S.ash+=g;S.gold+=g;log(` <b>While you were away</b> (${Math.floor(mins)} min): the village kept your place set. Ash +${g}, Gold +${g}.`,'sys')}log(` Welcome back, ${S.name}. The bell missed you. Probably.`,'story')}
-else{cutscene('bloom',`Ashbell burned before you were born.\n\nThe village rebuilt around the ashes, set an extra place at every table, and agreed — without ever discussing it — to forget why.\n\nYou are seven years old, the daughter of Sera and Bram. Today, at noon, the bell that no longer exists is going to ring.\n\nWhat is your name, girl?`,[
+/* title screen */
+function showTitle(){const t=$('#title');t.classList.remove('hidden');$('#tContinue').disabled=!(S&&S.started);$('#tExport').disabled=!(S&&S.started)}
+function hideTitle(){$('#title').classList.add('hidden')}
+function beginGame(){hideTitle();if(had&&S.started){const mins=(Date.now()-S.lastSeen)/60000;if(mins>2){const g=Math.floor(Math.min(mins,480)/2);S.ash+=g;S.gold+=g;log(` <b>While you were away</b> (${Math.floor(mins)} min): the village kept your place set. Ash +${g}, Gold +${g}.`,'sys')}log(` Welcome back, ${S.name}. Breakfast is on, and Wren is waiting.`,'story');render()}else startIntro()}
+function startIntro(){cutscene('bloom',`Let's begin your own story.\n\nYou live in <b>Ashbell</b>, a small, kind village. Long ago a fire took the old bell tower, but the village rebuilt, and life here is good: your mother <b>Sera</b> mends clothes and sings while she works, your father <b>Bram</b> cuts wood and looks after the forest, and your best friend <b>Wren</b> is always up to something.\n\nOne village custom is a little strange: every table sets an extra place for a guest who has not arrived yet. Nobody can quite explain it — it is simply what Ashbell does.\n\nYou are seven years old, the daughter of Sera and Bram. Grow up strong, help your family, make friends, and perhaps one day you will learn who the guest place is for.\n\nWhat is your name, girl?`,[
  {t:'Ren',f:()=>intro()},
  {t:'Ash',f:()=>{S.name='Ash';intro()}},
  {t:'Sol',f:()=>{S.name='Sol';intro()}}])}
-function intro(){S.started=true;log(`<b>${S.name}, daughter of Sera and Bram, age 7.</b> A chronicle begins.`,'story');unlock('Tap Wake when you are ready. Loop repeats actions.');save();render()}
+/* boot */
+const had=load();render();showTitle();
+$('#tapStart').onclick=()=>beginGame();
+$('#tContinue').onclick=()=>beginGame();
+$('#tNew').onclick=()=>{if(S.started&&!confirm('Start a new game? This erases your current save.'))return;localStorage.removeItem(SAVE);S=def();save();render();hideTitle();startIntro()};
+$('#tExport').onclick=()=>{const code=btoa(unescape(encodeURIComponent(localStorage.getItem(SAVE)||'')));prompt('Copy your save code:',code)};
+$('#tImport').onclick=()=>{const code=prompt('Paste your save code:');if(!code)return;try{const raw=decodeURIComponent(escape(atob(code.trim())));const data=JSON.parse(raw);if(!data||typeof data!=='object')throw 0;localStorage.setItem(SAVE,raw);location.reload()}catch(e){alert('That save code could not be read.')}};
+$('#tMusic').onclick=()=>{S.music=!S.music;if(S.music)startMusic();else clearInterval(musicTimer);save();toast(S.music?' Music on':' Music off')};
+$('#tLayout').onclick=()=>toast('Layout: phone / desktop automatic');
+function intro(){S.started=true;log(`<b>${S.name}, daughter of Sera and Bram, age 7.</b> A chronicle begins.`,'story');unlock('Tap Wake up to start your day. Loop repeats actions. Help your family and grow stronger!');save();render()}
 $('#musicBtn').onclick=()=>{S.music=!S.music;if(S.music)startMusic();else clearInterval(musicTimer);save();render();toast(S.music?' Music on':' Music off')};
 $('#saveBtn').onclick=()=>{save();toast(' Saved.')};
 $('#resetBtn').onclick=()=>{if(confirm('Start a new chronicle? This erases your save.')){localStorage.removeItem(SAVE);location.reload()}};
