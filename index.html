@@ -1,31 +1,13 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Survival — Raft in Space</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<link rel="stylesheet" href="css/main.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Where the Ashes Bloom</title><link rel="stylesheet" href="css/main.css"></head>
 <body>
 <div id="app">
- <header>
-  <div class="title">🚀 SURVIVAL <span id="ver">v0.1</span></div>
-  <div id="clock">Sol 1 · 00:00</div>
-  <button id="btnHelp" aria-label="Help">?</button>
-  <button id="btnPause" aria-label="Pause">⏸</button>
- </header>
- <div id="stats"></div>
- <div id="wrap"><canvas id="game"></canvas>
-  <div id="toast"></div>
-  <div id="overlay"></div>
- </div>
- <div id="inv"></div>
- <nav>
-  <button data-tab="hook" class="on">🪝 Hook</button>
-  <button data-tab="build">🔨 Build</button>
-  <button data-tab="craft">⚙️ Craft</button>
-  <button data-tab="eat">🍽 Use</button>
- </nav>
- <div id="panel"></div>
- <div id="log"></div>
+ <header id="status"></header>
+ <div id="destinyWrap"><div id="destinyLabel"></div><div class="bar"><div id="destinyFill"></div></div></div>
+ <nav id="tabs"></nav>
+ <main id="main"></main>
+ <section id="logWrap"><div id="logHead"><span>📜 Chronicle Log</span><span><button id="musicBtn">🎵 Music: Off</button> <button id="saveBtn">💾</button> <button id="resetBtn">↺</button></span></div><div id="log"></div></section>
+ <footer>Where the Ashes Bloom v1.0 · by Crimson, Violet &amp; Jade · autosaves</footer>
 </div>
-<script src="js/game.js"></script>
-</body></html>
+<div id="cutscene" class="hidden"><div id="cutCard"><div id="cutArt"></div><div id="cutText"></div><div id="cutChoices"></div></div></div>
+<div id="toast"></div>
+<script src="js/game.js"></script></body></html>
