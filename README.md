@@ -8,6 +8,7 @@ Play: https://lefunstuff.github.io/WhereTheAshesBloom/
 - Automated dungeon: the Sunken Bellworks; companion: a cinder moth that eats lies
 - WebAudio music, autosave + offline progress, phone-first
 - Versioning (Azure): baseline v0.0.0.0, only the last digit increments each update (0.0.0.1, 0.0.0.2, ...)
+- v0.0.0.5 = denser early main screen, early village actions, post-fair knot/fiddler/tokens
 - v0.0.0.4 = festival deliveries, Bellmere fair, moth training, garden; Destiny 100% fix
 - v0.0.0.3 = title screen, warmer story, bake/forge/lessons/festival
 - v0.0.0.1 = Violet trapdoor/tea/road-sign beats; v0.0.0.0 = YC-style plain dense UI, female protagonist, Chapter Two continued (trapdoor, guest approach, Bellmere, lantern rite, bloom hearts), pacing/balance fixes
